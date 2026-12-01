@@ -25,11 +25,7 @@ export class BookingApi {
     });
   }
 
-  updateBooking(
-    bookingId: number,
-    booking: Booking,
-    token?: string,
-  ): Promise<APIResponse> {
+  updateBooking(bookingId: number, booking: Booking, token?: string): Promise<APIResponse> {
     return this.request.put(`/booking/${bookingId}`, {
       data: booking,
       headers: jsonHeaders(token),

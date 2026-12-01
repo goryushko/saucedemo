@@ -54,7 +54,12 @@ export async function withIsolatedApiRequestContext(
   try {
     await requestContext.dispose();
   } catch (error) {
-    reportFailure(testInfo, 'request-context-disposal-failure', 'Request context disposal failed', error);
+    reportFailure(
+      testInfo,
+      'request-context-disposal-failure',
+      'Request context disposal failed',
+      error,
+    );
     if (!runFailed) {
       throw error;
     }

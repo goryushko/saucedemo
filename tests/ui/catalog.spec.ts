@@ -30,25 +30,24 @@ test.describe('Catalog', () => {
     }
   });
 
-  test(
-    'TC03 - Sort products by price ascending',
-    async ({ authenticatedInventoryPage: inventoryPage }) => {
-      const namesBeforeSort = await inventoryPage.getProductNames();
-      await expect(inventoryPage.productCards).toHaveCount(products.length);
+  test('TC03 - Sort products by price ascending', async ({
+    authenticatedInventoryPage: inventoryPage,
+  }) => {
+    const namesBeforeSort = await inventoryPage.getProductNames();
+    await expect(inventoryPage.productCards).toHaveCount(products.length);
 
-      await inventoryPage.sortByPriceAscending();
+    await inventoryPage.sortByPriceAscending();
 
-      await expect(inventoryPage.sortProducts).toHaveValue('lohi');
-      await expect(inventoryPage.productCards).toHaveCount(products.length);
-      const namesAfterSort = await inventoryPage.getProductNames();
-      expect([...namesAfterSort].sort()).toEqual([...namesBeforeSort].sort());
+    await expect(inventoryPage.sortProducts).toHaveValue('lohi');
+    await expect(inventoryPage.productCards).toHaveCount(products.length);
+    const namesAfterSort = await inventoryPage.getProductNames();
+    expect([...namesAfterSort].sort()).toEqual([...namesBeforeSort].sort());
 
-      for (const product of products) {
-        await expect(inventoryPage.getProductPrice(product.name)).toHaveText(product.price);
-      }
+    for (const product of products) {
+      await expect(inventoryPage.getProductPrice(product.name)).toHaveText(product.price);
+    }
 
-      const pricesInCents = (await inventoryPage.getProductPrices()).map(parsePriceToCents);
-      expect(pricesInCents).toEqual([...pricesInCents].sort((first, second) => first - second));
-    },
-  );
+    const pricesInCents = (await inventoryPage.getProductPrices()).map(parsePriceToCents);
+    expect(pricesInCents).toEqual([...pricesInCents].sort((first, second) => first - second));
+  });
 });

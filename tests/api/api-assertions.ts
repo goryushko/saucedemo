@@ -11,9 +11,7 @@ function isAuthTokenResponse(value: unknown): value is AuthTokenResponse {
 }
 
 export function expectMediaType(response: APIResponse, mediaType: string): void {
-  expect(response.headers()['content-type']?.split(';', 1)[0].trim().toLowerCase()).toBe(
-    mediaType,
-  );
+  expect(response.headers()['content-type']?.split(';', 1)[0].trim().toLowerCase()).toBe(mediaType);
 }
 
 export async function expectPlainTextResponse(
@@ -47,11 +45,7 @@ export function extractBookingId(body: unknown): number {
   }
 
   const bookingId = body.bookingid;
-  if (
-    typeof bookingId !== 'number' ||
-    !Number.isSafeInteger(bookingId) ||
-    bookingId <= 0
-  ) {
+  if (typeof bookingId !== 'number' || !Number.isSafeInteger(bookingId) || bookingId <= 0) {
     throw new Error(
       'Booking creation may have succeeded, but no usable booking ID was returned. The booking cannot be safely identified for cleanup.',
     );

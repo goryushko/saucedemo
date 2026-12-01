@@ -9,10 +9,7 @@ import {
   extractBookingId,
   readAuthToken,
 } from './api-assertions';
-import {
-  withIsolatedApiRequestContext,
-  withOwnedBookingCleanup,
-} from './booking-cleanup';
+import { withIsolatedApiRequestContext, withOwnedBookingCleanup } from './booking-cleanup';
 import {
   api01BookingData,
   api03BookingData,
@@ -98,11 +95,7 @@ test('API01 - Complete booking lifecycle', async ({ playwright, request }) => {
     });
 
     await test.step('Verify deleted booking is absent', async () => {
-      await expectPlainTextResponse(
-        await bookingApi.getBooking(bookingId),
-        404,
-        'Not Found',
-      );
+      await expectPlainTextResponse(await bookingApi.getBooking(bookingId), 404, 'Not Found');
       markDeleted(bookingId);
     });
   });
@@ -114,12 +107,7 @@ test('API03 - Update booking without authorization', async ({ playwright, reques
 
   await withOwnedBookingCleanup(playwright, testInfo, async (register) => {
     const bookingId = await test.step('Create dedicated booking', async () => {
-      return createAndRegisterBooking(
-        new BookingApi(request),
-        original,
-        register,
-        testInfo,
-      );
+      return createAndRegisterBooking(new BookingApi(request), original, register, testInfo);
     });
 
     await withIsolatedApiRequestContext(playwright, testInfo, async (requestContext) => {

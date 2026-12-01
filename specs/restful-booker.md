@@ -27,30 +27,30 @@ All statuses and body formats below were observed in direct HTTPS requests to th
 
 The documentation specifies `Content-Type: application/json` for `POST /auth`; `Content-Type` and `Accept` for `POST /booking`; `Accept` for `GET /booking/{id}`; `Content-Type`, `Accept`, and either Cookie-token or Basic authorization for `PUT /booking/{id}`; and Cookie-token or Basic authorization for `DELETE /booking/{id}`. Its DELETE examples also include `Content-Type: application/json`. The live DELETE probes succeeded using the Cookie without a request body or Content-Type; the test cases include the documented Content-Type for consistency. Exact response media types are observed values, not assumptions based on `Accept`.
 
-| Request | Observed status and response format | Observed result |
-|---|---|---|
-| `POST /auth` with valid credentials | `200`, `application/json` | `{"token":"<non-empty opaque string>"}` |
-| `POST /auth` with invalid credentials | `200`, `application/json` | `{"reason":"Bad credentials"}`; no token field |
-| `POST /booking` with a complete JSON booking | `200`, `application/json` | Object with numeric `bookingid` and `booking` object matching the submitted data |
-| `GET /booking/{id}` for an existing booking | `200`, `application/json` | Booking object matching its persisted data |
-| `PUT /booking/{id}` with a valid token Cookie and full JSON booking | `200`, `application/json` | Updated booking object; subsequent GET confirmed persistence |
-| `PUT /booking/{id}` without authorization | `403`, `text/plain` | `Forbidden`; subsequent GET showed the original booking was unchanged |
-| `DELETE /booking/{id}` with a valid token Cookie | `201`, `text/plain` | `Created` |
-| `DELETE /booking/{id}` without authorization | `403`, `text/plain` | `Forbidden`; subsequent GET showed the booking still existed unchanged |
-| `GET /booking/{id}` after successful deletion | `404`, `text/plain` | `Not Found` |
+| Request                                                             | Observed status and response format | Observed result                                                                  |
+| ------------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
+| `POST /auth` with valid credentials                                 | `200`, `application/json`           | `{"token":"<non-empty opaque string>"}`                                          |
+| `POST /auth` with invalid credentials                               | `200`, `application/json`           | `{"reason":"Bad credentials"}`; no token field                                   |
+| `POST /booking` with a complete JSON booking                        | `200`, `application/json`           | Object with numeric `bookingid` and `booking` object matching the submitted data |
+| `GET /booking/{id}` for an existing booking                         | `200`, `application/json`           | Booking object matching its persisted data                                       |
+| `PUT /booking/{id}` with a valid token Cookie and full JSON booking | `200`, `application/json`           | Updated booking object; subsequent GET confirmed persistence                     |
+| `PUT /booking/{id}` without authorization                           | `403`, `text/plain`                 | `Forbidden`; subsequent GET showed the original booking was unchanged            |
+| `DELETE /booking/{id}` with a valid token Cookie                    | `201`, `text/plain`                 | `Created`                                                                        |
+| `DELETE /booking/{id}` without authorization                        | `403`, `text/plain`                 | `Forbidden`; subsequent GET showed the booking still existed unchanged           |
+| `GET /booking/{id}` after successful deletion                       | `404`, `text/plain`                 | `Not Found`                                                                      |
 
 Booking IDs are JSON numbers in create responses (for example, `5028`), not values to hardcode. All fields documented for a full booking were sent and echoed with these types:
 
-| Field | JSON type | Observed / documented shape |
-|---|---|---|
-| `firstname` | string | Guest first name |
-| `lastname` | string | Guest last name |
-| `totalprice` | number | Integer price in the probes |
-| `depositpaid` | boolean | `true` or `false` |
-| `bookingdates` | object | Contains `checkin` and `checkout` |
-| `bookingdates.checkin` | string | ISO date, `YYYY-MM-DD` |
-| `bookingdates.checkout` | string | ISO date, `YYYY-MM-DD` |
-| `additionalneeds` | string | Additional request text |
+| Field                   | JSON type | Observed / documented shape       |
+| ----------------------- | --------- | --------------------------------- |
+| `firstname`             | string    | Guest first name                  |
+| `lastname`              | string    | Guest last name                   |
+| `totalprice`            | number    | Integer price in the probes       |
+| `depositpaid`           | boolean   | `true` or `false`                 |
+| `bookingdates`          | object    | Contains `checkin` and `checkout` |
+| `bookingdates.checkin`  | string    | ISO date, `YYYY-MM-DD`            |
+| `bookingdates.checkout` | string    | ISO date, `YYYY-MM-DD`            |
+| `additionalneeds`       | string    | Additional request text           |
 
 The documentation marks all these fields as required in a full create/update payload. The tests should send every field. This investigation did not test omitted fields or other input types.
 
@@ -222,17 +222,17 @@ A subsequent `GET /booking/5028` returned HTTP 404, `Content-Type: text/plain; c
 
 ## Requirements traceability matrix
 
-| Assignment requirement | Scenario |
-|---|---|
-| Authenticate successfully and verify a non-empty token | API01 |
-| Create a booking and verify ID, structure, and data | API01, API03, API04 |
-| Retrieve and verify persisted booking data | API01, API03, API04 |
-| Fully update a booking and verify persisted updated data | API01 |
-| Delete a booking and verify it no longer exists | API01 |
-| Invalid credentials, actual response, and no token | API02 |
-| Reject update without authorization; original data unchanged | API03 |
-| Reject delete without authorization; booking unchanged | API04 |
-| Independent test data, dynamic IDs, parallel-execution suitability, and cleanup | API01–API04 |
+| Assignment requirement                                                          | Scenario            |
+| ------------------------------------------------------------------------------- | ------------------- |
+| Authenticate successfully and verify a non-empty token                          | API01               |
+| Create a booking and verify ID, structure, and data                             | API01, API03, API04 |
+| Retrieve and verify persisted booking data                                      | API01, API03, API04 |
+| Fully update a booking and verify persisted updated data                        | API01               |
+| Delete a booking and verify it no longer exists                                 | API01               |
+| Invalid credentials, actual response, and no token                              | API02               |
+| Reject update without authorization; original data unchanged                    | API03               |
+| Reject delete without authorization; booking unchanged                          | API04               |
+| Independent test data, dynamic IDs, parallel-execution suitability, and cleanup | API01–API04         |
 
 ## Observed discrepancies, assumptions, and limitations
 

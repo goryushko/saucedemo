@@ -12,18 +12,18 @@ Each scenario is designed to start independently. For authenticated scenarios, b
 
 ## Assignment Coverage
 
-| ID | Scenario | Type | Priority | Assignment requirement |
-|---|---|---|---|---|
-| TC01 | Successful login | Positive | P1 | Login |
-| TC02 | Catalog product names, prices, and images | Positive | P1 | Catalog |
-| TC03 | Sort products by price ascending | Positive | P1 | Sorting |
-| TC04 | Add a product to cart | Positive | P1 | Cart |
-| TC05 | Remove a product from cart | Positive | P2 | Cart |
-| TC06 | Verify checkout order summary and totals | Positive | P1 | Checkout |
-| TC07 | Complete purchase | Positive | P1 | Checkout |
-| TC08 | Login with invalid password | Negative | P1 | Login |
-| TC09 | Login with empty credentials | Boundary | P1 | Login |
-| TC10 | Continue checkout with missing customer information | Negative | P1 | Checkout |
+| ID   | Scenario                                            | Type     | Priority | Assignment requirement |
+| ---- | --------------------------------------------------- | -------- | -------- | ---------------------- |
+| TC01 | Successful login                                    | Positive | P1       | Login                  |
+| TC02 | Catalog product names, prices, and images           | Positive | P1       | Catalog                |
+| TC03 | Sort products by price ascending                    | Positive | P1       | Sorting                |
+| TC04 | Add a product to cart                               | Positive | P1       | Cart                   |
+| TC05 | Remove a product from cart                          | Positive | P2       | Cart                   |
+| TC06 | Verify checkout order summary and totals            | Positive | P1       | Checkout               |
+| TC07 | Complete purchase                                   | Positive | P1       | Checkout               |
+| TC08 | Login with invalid password                         | Negative | P1       | Login                  |
+| TC09 | Login with empty credentials                        | Boundary | P1       | Login                  |
+| TC10 | Continue checkout with missing customer information | Negative | P1       | Checkout               |
 
 ## Test Cases
 
@@ -52,13 +52,13 @@ Each scenario is designed to start independently. For authenticated scenarios, b
      - Six product cards are displayed, each with a product name, price, and product image.
      - The product data is:
 
-       | Product | Price |
-       |---|---:|
-       | Sauce Labs Backpack | $29.99 |
-       | Sauce Labs Bike Light | $9.99 |
-       | Sauce Labs Bolt T-Shirt | $15.99 |
-       | Sauce Labs Fleece Jacket | $49.99 |
-       | Sauce Labs Onesie | $7.99 |
+       | Product                           |  Price |
+       | --------------------------------- | -----: |
+       | Sauce Labs Backpack               | $29.99 |
+       | Sauce Labs Bike Light             |  $9.99 |
+       | Sauce Labs Bolt T-Shirt           | $15.99 |
+       | Sauce Labs Fleece Jacket          | $49.99 |
+       | Sauce Labs Onesie                 |  $7.99 |
        | Test.allTheThings() T-Shirt (Red) | $15.99 |
 
      - Each product image has accessible alternative text matching its product name and is fully loaded: `complete` is true and both `naturalWidth` and `naturalHeight` are greater than zero.

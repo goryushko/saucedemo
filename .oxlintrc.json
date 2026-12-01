@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc", "unicorn"],
+  "categories": {
+    "correctness": "deny",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "playwright-report/",
+    "test-results/",
+    "blob-report/",
+    ".playwright-mcp/",
+    "playwright/.cache/",
+    "coverage/",
+    "dist/",
+    "build/",
+    "**/generated/**",
+    "**/*.generated.*",
+    "package-lock.json"
+  ]
+}
