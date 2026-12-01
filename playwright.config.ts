@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { RESTFUL_BOOKER_BASE_URL } from './api/constants';
 
 /**
  * Read environment variables from file.
@@ -36,17 +37,26 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testMatch: '**/ui/**/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testMatch: '**/ui/**/*.spec.ts',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testMatch: '**/ui/**/*.spec.ts',
       use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      name: 'restful-booker',
+      testMatch: '**/api/**/*.spec.ts',
+      use: { baseURL: RESTFUL_BOOKER_BASE_URL },
     },
 
     /* Test against mobile viewports. */
